@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity Skin Clinic — Award-Winning Medispa | Mosman & Surry Hills</title>
+  <meta name="description" content="Voted Best Medispa in NSW by Vogue Australia. Advanced cosmetic medicine across two Sydney locations. Laser, injectables, skin tightening & medical facials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0C0A09; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-family: 'DM Sans', sans-serif; }
+    ::selection { background: #C9A96E; color: #0C0A09; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0C0A09; }
+    ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.2); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(201,169,110,0.4); }
+    @media(max-width:960px) { .nav-links-row { display: none !important; } }
+    @media(max-width:768px) { .grid-responsive { grid-template-columns: 1fr !important; } .section-pad { padding: 80px 24px !important; } }
+    @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-33.33%); } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const c = {
+      bg: "#0C0A09", bgWarm: "#141110", cream: "#F7F3ED", creamDark: "#EDE7DD",
+      gold: "#C9A96E", goldBright: "#DABB7F", goldMuted: "#8B7A55",
+      text: "#F7F3ED", textDark: "#1A1714", textMuted: "#9B9389",
+      accent: "#1E1B18", divider: "rgba(201,169,110,0.15)", dividerLight: "rgba(247,243,237,0.08)"
+    };
+
+    function useReveal(threshold = 0.12) {
+      const ref = useRef(null);
+      const [vis, setVis] = useState(false);
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVis(true); o.disconnect(); } }, { threshold });
+        o.observe(el);
+        return () => o.disconnect();
+      }, []);
+      return [ref, vis];
+    }
+
+    function Reveal({ children, delay = 0, y = 60, style = {} }) {
+      const [ref, vis] = useReveal();
+      return (
+        <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : `translateY(${y}px)`, transition: `opacity 1.1s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 1.1s cubic-bezier(0.16,1,0.3,1) ${delay}s`, ...style }}>
+          {children}
+        </div>
+      );
+    }
+
+    function GoldLine({ width = "60px", style = {} }) {
+      return <div style={{ width, height: "1px", background: `linear-gradient(90deg, ${c.gold}, transparent)`, ...style }} />;
+    }
+
+    function Label({ children, style = {} }) {
+      return <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 400, letterSpacing: "4px", textTransform: "uppercase", color: c.gold, ...style }}>{children}</div>;
+    }
+
+    function Nav({ scrolled }) {
+      return (
+        <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: scrolled ? "14px 48px" : "28px 48px", background: scrolled ? "rgba(12,10,9,0.92)" : "transparent", backdropFilter: scrolled ? "blur(30px) saturate(1.5)" : "none", borderBottom: scrolled ? `1px solid ${c.dividerLight}` : "none", transition: "all 0.6s cubic-bezier(0.16,1,0.3,1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{ width: "28px", height: "1px", background: c.gold }} />
+            <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 400, letterSpacing: "3px", color: c.cream, textTransform: "uppercase" }}>Infinity</span>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 300, letterSpacing: "3px", color: c.goldMuted, textTransform: "uppercase", marginLeft: "2px" }}>Skin Clinic</span>
+          </div>
+          <div className="nav-links-row" style={{ display: "flex", gap: "32px", alignItems: "center" }}>
+            {["About", "Treatments", "Specialists", "Results", "Journal", "Locations"].map(s => (
+              <a key={s} href={`#${s.toLowerCase()}`} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 400, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(247,243,237,0.4)", textDecoration: "none", transition: "color 0.3s", padding: "4px 0" }}
+                onMouseEnter={e => e.target.style.color = c.cream} onMouseLeave={e => e.target.style.color = "rgba(247,243,237,0.4)"}>{s}</a>
+            ))}
+            <a href="#locations" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 500, letterSpacing: "2.5px", textTransform: "uppercase", color: c.bg, textDecoration: "none", padding: "11px 28px", background: c.gold, transition: "all 0.4s" }}
+              onMouseEnter={e => { e.target.style.background = c.goldBright; e.target.style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { e.target.style.background = c.gold; e.target.style.transform = "translateY(0)"; }}>Book</a>
+          </div>
+        </nav>
+      );
+    }
+
+    function Hero() {
+      const [mouseY, setMouseY] = useState(0);
+      useEffect(() => {
+        const h = (e) => setMouseY(e.clientY / window.innerHeight);
+        window.addEventListener("mousemove", h);
+        return () => window.removeEventListener("mousemove", h);
+      }, []);
+      return (
+        <section id="home" style={{ position: "relative", height: "100vh", minHeight: "800px", background: c.bg, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ position: "absolute", top: "20%", left: "15%", width: "500px", height: "500px", borderRadius: "50%", background: "radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%)", filter: "blur(80px)", transform: `translateY(${mouseY * 20}px)`, transition: "transform 0.8s ease-out" }} />
+          <div style={{ position: "absolute", bottom: "10%", right: "10%", width: "600px", height: "600px", borderRadius: "50%", background: "radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 70%)", filter: "blur(100px)", transform: `translateY(${mouseY * -15}px)`, transition: "transform 0.8s ease-out" }} />
+          <div style={{ position: "absolute", inset: 0, opacity: 0.03, backgroundImage: "radial-gradient(circle at 1px 1px, rgba(247,243,237,0.5) 0.5px, transparent 0)", backgroundSize: "32px 32px" }} />
+          <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 40px", maxWidth: "1000px" }}>
+            <Reveal delay={0.3} y={30}>
+              <Label style={{ marginBottom: "32px", letterSpacing: "5px" }}>Voted Best Medispa in NSW — Vogue Australia</Label>
+            </Reveal>
+            <Reveal delay={0.5}>
+              <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(52px, 8.5vw, 120px)", fontWeight: 300, fontStyle: "italic", lineHeight: 0.92, color: c.cream, margin: "0 0 0px", letterSpacing: "-1px" }}>The Art of</h1>
+            </Reveal>
+            <Reveal delay={0.65}>
+              <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(52px, 8.5vw, 120px)", fontWeight: 300, lineHeight: 0.92, color: c.cream, margin: "0 0 40px", letterSpacing: "-1px" }}>Luminous Skin</h1>
+            </Reveal>
+            <Reveal delay={0.85}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "24px", marginBottom: "48px", flexWrap: "wrap" }}>
+                <div style={{ width: "48px", height: "1px", background: c.goldMuted }} />
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 1.8, color: "rgba(247,243,237,0.45)", maxWidth: "460px", margin: 0 }}>Advanced cosmetic medicine across two Sydney locations. Where surgical precision meets the science of skin.</p>
+                <div style={{ width: "48px", height: "1px", background: c.goldMuted }} />
+              </div>
+            </Reveal>
+            <Reveal delay={1.0}>
+              <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
+                <a href="#treatments" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "3px", textTransform: "uppercase", color: c.bg, textDecoration: "none", padding: "16px 44px", background: c.gold, transition: "all 0.4s cubic-bezier(0.16,1,0.3,1)" }}
+                  onMouseEnter={e => { e.target.style.background = c.goldBright; e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 12px 40px rgba(201,169,110,0.25)"; }}
+                  onMouseLeave={e => { e.target.style.background = c.gold; e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "none"; }}>Discover</a>
+                <a href="#locations" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 300, letterSpacing: "3px", textTransform: "uppercase", color: c.goldMuted, textDecoration: "none", padding: "16px 44px", border: "1px solid rgba(201,169,110,0.2)", transition: "all 0.4s" }}
+                  onMouseEnter={e => { e.target.style.borderColor = c.gold; e.target.style.color = c.cream; }}
+                  onMouseLeave={e => { e.target.style.borderColor = "rgba(201,169,110,0.2)"; e.target.style.color = c.goldMuted; }}>Book consultation</a>
+              </div>
+            </Reveal>
+          </div>
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "24px 48px", borderTop: `1px solid ${c.dividerLight}`, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
+            <div style={{ display: "flex", gap: "40px", flexWrap: "wrap" }}>
+              {["VOGUE", "ELLE", "HARPER'S BAZAAR", "MARIE CLAIRE"].map((p, i) => (
+                <span key={i} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 300, letterSpacing: "3px", color: "rgba(247,243,237,0.15)" }}>{p}</span>
+              ))}
+            </div>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 300, letterSpacing: "3px", color: "rgba(247,243,237,0.15)" }}>MOSMAN — SURRY HILLS</span>
+          </div>
+          <div style={{ position: "absolute", bottom: "80px", left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", animation: "float 3s ease-in-out infinite" }}>
+            <div style={{ width: "1px", height: "40px", background: `linear-gradient(180deg, transparent, ${c.goldMuted})` }} />
+          </div>
+        </section>
+      );
+    }
+
+    function Marquee() {
+      return (
+        <div style={{ background: c.bg, borderBottom: `1px solid ${c.dividerLight}`, overflow: "hidden", padding: "20px 0" }}>
+          <div style={{ display: "flex", gap: "64px", animation: "marquee 25s linear infinite", whiteSpace: "nowrap", width: "max-content" }}>
+            {[...Array(3)].map((_, r) => (
+              ["Laser Resurfacing", "BBL Phototherapy", "Skin Tightening", "Medical Facials", "Injectables", "Acne & Scarring", "Microneedling", "LED Therapy"].map((t, i) => (
+                <span key={`${r}-${i}`} style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+                  <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "14px", fontWeight: 300, fontStyle: "italic", color: "rgba(247,243,237,0.2)" }}>{t}</span>
+                  <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: c.goldMuted, opacity: 0.4 }} />
+                </span>
+              ))
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function About() {
+      return (
+        <section id="about" className="section-pad" style={{ background: c.bg, padding: "140px 48px" }}>
+          <div className="grid-responsive" style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "0.4fr 0.6fr", gap: "100px", alignItems: "start" }}>
+            <Reveal>
+              <Label style={{ marginBottom: "32px" }}>Philosophy</Label>
+              <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+                {[{ n: "20+", l: "Years of excellence" }, { n: "15K+", l: "Patients treated" }, { n: "2", l: "Sydney locations" }].map((s, i) => (
+                  <div key={i} style={{ paddingBottom: "24px", borderBottom: `1px solid ${c.dividerLight}` }}>
+                    <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "42px", fontWeight: 300, color: c.cream, lineHeight: 1 }}>{s.n}</div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 300, letterSpacing: "2px", textTransform: "uppercase", color: c.goldMuted, marginTop: "8px" }}>{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4vw, 50px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.2, color: c.cream, margin: "0 0 36px" }}>
+                We don't chase trends.<br /><span style={{ fontStyle: "normal" }}>We perfect outcomes.</span>
+              </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "15px", fontWeight: 300, lineHeight: 2, color: "rgba(247,243,237,0.45)", margin: "0 0 24px" }}>
+                Founded by Specialist Plastic Surgeon Dr Charles Cope, Infinity Skin Clinic brings two decades of surgical precision to non-surgical skin care. Every treatment plan begins with understanding your skin at a cellular level — because true transformation starts beneath the surface.
+              </p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "15px", fontWeight: 300, lineHeight: 2, color: "rgba(247,243,237,0.45)", margin: "0 0 40px" }}>
+                Our philosophy is simple: invest in proven technology, clinical research, and the ongoing training of specialists — so your results are real, lasting, and unmistakably natural.
+              </p>
+              <GoldLine width="80px" />
+            </Reveal>
+          </div>
+        </section>
+      );
+    }
+
+    const treatments = [
+      { num: "01", title: "Laser Resurfacing", sub: "Halo · Fraxel · CO₂", desc: "Precision laser treatments that reveal luminous skin beneath the surface." },
+      { num: "02", title: "BBL Phototherapy", sub: "Broad-Band Light", desc: "Targeting pigmentation, redness, and sun damage for a clear, even complexion." },
+      { num: "03", title: "Skin Tightening", sub: "Thermage · Ultherapy", desc: "Non-invasive treatments that lift, firm, and restore youthful contours." },
+      { num: "04", title: "Medical Facials", sub: "HydraFacial · Clinical Peels", desc: "Advanced actives, LED therapy, and expert technique for transformative results." },
+      { num: "05", title: "Injectable Treatments", sub: "Anti-wrinkle · Dermal Fillers", desc: "Subtle refinement through expert placement for natural-looking results." },
+      { num: "06", title: "Acne & Scarring", sub: "Multi-modal Approach", desc: "Laser, microneedling, and clinical peels to restore smooth, clear skin." },
+    ];
+
+    function Treatments() {
+      const [hov, setHov] = useState(null);
+      return (
+        <section id="treatments" className="section-pad" style={{ padding: "140px 48px", background: `linear-gradient(180deg, ${c.bgWarm} 0%, ${c.bg} 100%)` }}>
+          <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+            <Reveal>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "80px", flexWrap: "wrap", gap: "20px" }}>
+                <div>
+                  <Label style={{ marginBottom: "24px" }}>Signature treatments</Label>
+                  <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4.5vw, 56px)", fontWeight: 300, lineHeight: 1.1, color: c.cream, margin: 0 }}>
+                    Precision skin care,<br /><span style={{ fontStyle: "italic" }}>personally tailored.</span>
+                  </h2>
+                </div>
+              </div>
+            </Reveal>
+            <div>
+              {treatments.map((t, i) => (
+                <Reveal key={i} delay={i * 0.06}>
+                  <div onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(null)}
+                    className="grid-responsive"
+                    style={{ display: "grid", gridTemplateColumns: "48px 1fr 200px 32px", gap: "32px", alignItems: "center", padding: "32px 0", borderTop: i === 0 ? `1px solid ${c.divider}` : "none", borderBottom: `1px solid ${hov === i ? "rgba(201,169,110,0.3)" : c.divider}`, cursor: "pointer", transition: "all 0.5s ease" }}>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 300, color: c.goldMuted }}>{t.num}</span>
+                    <div style={{ transition: "transform 0.5s cubic-bezier(0.16,1,0.3,1)", transform: hov === i ? "translateX(12px)" : "none" }}>
+                      <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 400, color: c.cream, margin: "0 0 4px" }}>{t.title}</h3>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 300, letterSpacing: "1.5px", textTransform: "uppercase", color: c.goldMuted }}>{t.sub}</span>
+                    </div>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", fontWeight: 300, lineHeight: 1.6, color: "rgba(247,243,237,0.3)", margin: 0 }}>{t.desc}</p>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "20px", color: c.gold, transition: "all 0.5s cubic-bezier(0.16,1,0.3,1)", transform: hov === i ? "translateX(6px)" : "none", opacity: hov === i ? 1 : 0.3 }}>→</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function EditorialBreak() {
+      return (
+        <section style={{ background: c.cream, padding: "100px 48px" }}>
+          <div style={{ maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
+            <Reveal>
+              <div style={{ width: "1px", height: "48px", background: c.gold, margin: "0 auto 40px" }} />
+              <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 3.5vw, 40px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.45, color: c.textDark, margin: "0 0 32px" }}>
+                "Beauty is not about perfection.<br />It's about the confidence that comes<br />from feeling truly well in your skin."
+              </p>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px" }}>
+                <GoldLine width="32px" />
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 400, letterSpacing: "3px", textTransform: "uppercase", color: c.goldMuted }}>Dr Charles Cope</span>
+                <GoldLine width="32px" />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      );
+    }
+
+    const teamData = [
+      { name: "Dr Charles Cope", role: "Founder & Specialist Plastic Surgeon", credential: "FRACS", bio: "Over two decades of surgical and aesthetic expertise. Pioneering the integration of surgical precision with advanced skin science." },
+      { name: "Dr Jake Sloane", role: "Cosmetic Physician", credential: "MBBS", bio: "Precision-focused injectable specialist with an exceptional eye for natural facial harmony and subtle refinement." },
+      { name: "Michelle Dodd", role: "Senior Dermal Clinician", credential: "15+ years", bio: "Advanced laser and skin rejuvenation specialist. Expert in Halo, BBL, and Thermage treatments." },
+      { name: "Sarah Sellars", role: "Dermal Therapist", credential: "Mosman", bio: "Holistic skin health expert combining clinical treatments with long-term strategic skin care planning." },
+    ];
+
+    function Team() {
+      const [hovTeam, setHovTeam] = useState(null);
+      return (
+        <section id="specialists" className="section-pad" style={{ background: c.bg, padding: "140px 48px" }}>
+          <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+            <Reveal>
+              <div style={{ textAlign: "center", marginBottom: "80px" }}>
+                <Label style={{ marginBottom: "24px" }}>Our specialists</Label>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4vw, 50px)", fontWeight: 300, lineHeight: 1.15, color: c.cream, margin: 0 }}>
+                  Expert hands, <span style={{ fontStyle: "italic" }}>gentle approach.</span>
+                </h2>
+              </div>
+            </Reveal>
+            <div className="grid-responsive" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "24px" }}>
+              {teamData.map((t, i) => (
+                <Reveal key={i} delay={i * 0.1}>
+                  <div onMouseEnter={() => setHovTeam(i)} onMouseLeave={() => setHovTeam(null)}
+                    style={{ position: "relative", overflow: "hidden", border: `1px solid ${hovTeam === i ? c.divider : c.dividerLight}`, transition: "all 0.5s ease", cursor: "pointer" }}>
+                    <div style={{ width: "100%", aspectRatio: "3/4", background: "linear-gradient(180deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.03) 100%)", display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", transform: hovTeam === i ? "scale(1.03)" : "scale(1)" }}>
+                      <div style={{ textAlign: "center" }}>
+                        <div style={{ width: "48px", height: "48px", borderRadius: "50%", border: `1px solid ${c.divider}`, margin: "0 auto 12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontStyle: "italic", color: c.goldMuted }}>{t.name.split(" ").pop()[0]}</span>
+                        </div>
+                        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", letterSpacing: "2px", color: c.goldMuted }}>{t.credential}</span>
+                      </div>
+                    </div>
+                    <div style={{ padding: "24px" }}>
+                      <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 400, color: c.cream, margin: "0 0 4px" }}>{t.name}</h3>
+                      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 400, letterSpacing: "2px", textTransform: "uppercase", color: c.gold, marginBottom: "14px" }}>{t.role}</div>
+                      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", fontWeight: 300, lineHeight: 1.7, color: "rgba(247,243,237,0.35)", margin: 0 }}>{t.bio}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Results() {
+      const testimonials = [
+        { quote: "After years of struggling with pigmentation, I finally feel confident without makeup. The team understood exactly what my skin needed.", name: "Sarah M.", treatment: "BBL & Halo Laser, Mosman" },
+        { quote: "Subtle, natural, exactly what I wanted. My friends just say I look well-rested.", name: "Olivia T.", treatment: "Injectable treatments, Surry Hills" },
+      ];
+      return (
+        <section id="results" className="section-pad" style={{ background: c.bgWarm, padding: "140px 48px" }}>
+          <div className="grid-responsive" style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "100px", alignItems: "start" }}>
+            <Reveal>
+              <Label style={{ marginBottom: "24px" }}>Patient stories</Label>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4vw, 50px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.15, color: c.cream, margin: "0 0 48px" }}>
+                Real results,<br />real confidence.
+              </h2>
+              {testimonials.map((t, i) => (
+                <div key={i} style={{ paddingTop: "32px", borderTop: `1px solid ${c.divider}`, marginBottom: "32px" }}>
+                  <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 300, fontStyle: "italic", lineHeight: 1.6, color: "rgba(247,243,237,0.7)", margin: "0 0 20px" }}>"{t.quote}"</p>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", fontWeight: 500, color: c.cream }}>{t.name}</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", fontWeight: 300, color: c.goldMuted }}> — {t.treatment}</span>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal delay={0.2}>
+              <div className="grid-responsive" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                {[0,1,2,3].map(i => (
+                  <div key={i} style={{ aspectRatio: "1/1", background: `linear-gradient(${135 + i * 35}deg, rgba(201,169,110,0.1) 0%, rgba(201,169,110,0.04) 100%)`, border: `1px solid ${c.divider}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: c.goldMuted }}>{i % 2 === 0 ? "Before" : "After"}</span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: "24px", textAlign: "center" }}>
+                <a href="#" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 400, letterSpacing: "2px", textTransform: "uppercase", color: c.gold, textDecoration: "none", borderBottom: `1px solid ${c.gold}`, paddingBottom: "4px" }}>View full gallery →</a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      );
+    }
+
+    function Journal() {
+      const entries = [
+        { tag: "Skin Science", title: "Why your skin barrier is the foundation of everything", date: "Feb 2026" },
+        { tag: "Treatment Guide", title: "BBL vs Halo: choosing the right laser for your concerns", date: "Jan 2026" },
+        { tag: "Expert Insight", title: "Dr Cope on the art of subtle refinement", date: "Dec 2025" },
+      ];
+      const [hovJ, setHovJ] = useState(null);
+      return (
+        <section id="journal" className="section-pad" style={{ background: c.bg, padding: "140px 48px" }}>
+          <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+            <Reveal>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "64px", flexWrap: "wrap", gap: "20px" }}>
+                <div>
+                  <Label style={{ marginBottom: "24px" }}>The Journal</Label>
+                  <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4vw, 46px)", fontWeight: 300, color: c.cream, margin: 0 }}>Insight & <span style={{ fontStyle: "italic" }}>expertise.</span></h2>
+                </div>
+                <a href="#" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 400, letterSpacing: "2px", textTransform: "uppercase", color: c.gold, textDecoration: "none", borderBottom: `1px solid ${c.gold}`, paddingBottom: "4px" }}>All articles →</a>
+              </div>
+            </Reveal>
+            <div className="grid-responsive" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px" }}>
+              {entries.map((e, i) => (
+                <Reveal key={i} delay={i * 0.1}>
+                  <div onMouseEnter={() => setHovJ(i)} onMouseLeave={() => setHovJ(null)}
+                    style={{ cursor: "pointer", border: `1px solid ${hovJ === i ? c.divider : c.dividerLight}`, transition: "all 0.5s", overflow: "hidden" }}>
+                    <div style={{ width: "100%", aspectRatio: "16/10", background: `linear-gradient(${135 + i * 30}deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.03) 100%)`, transition: "transform 0.6s", transform: hovJ === i ? "scale(1.03)" : "scale(1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "12px", fontStyle: "italic", color: c.goldMuted }}>Editorial</span>
+                    </div>
+                    <div style={{ padding: "24px" }}>
+                      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 400, letterSpacing: "2px", textTransform: "uppercase", color: c.gold, marginBottom: "12px" }}>{e.tag} — {e.date}</div>
+                      <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 400, lineHeight: 1.35, color: c.cream, margin: 0 }}>{e.title}</h3>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Locations() {
+      const [active, setActive] = useState(0);
+      const locs = [
+        { name: "Mosman", address: "Suite 1, 719 Military Road\nMosman NSW 2088", phone: "02 9129 2244", hours: "Mon–Fri 9am–6pm\nSat 9am–4pm" },
+        { name: "Surry Hills", address: "Level 1, 52 Albion Street\nSurry Hills NSW 2010", phone: "02 8056 8157", hours: "Mon–Fri 9am–6pm\nSat 9am–3pm" },
+      ];
+      const loc = locs[active];
+      return (
+        <section id="locations" className="section-pad" style={{ padding: "140px 48px", background: c.cream }}>
+          <div className="grid-responsive" style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "100px", alignItems: "start" }}>
+            <Reveal>
+              <Label style={{ color: c.goldMuted, marginBottom: "24px" }}>Visit us</Label>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 4vw, 50px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.15, color: c.textDark, margin: "0 0 36px" }}>
+                Your skin journey<br /><span style={{ fontStyle: "normal" }}>starts here.</span>
+              </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 1.8, color: c.textMuted, margin: "0 0 40px", maxWidth: "380px" }}>
+                Begin with a complimentary skin consultation. Our specialists will create a personalised treatment plan tailored to your goals.
+              </p>
+              <a href="#" style={{ display: "inline-block", fontFamily: "'DM Sans', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "3px", textTransform: "uppercase", color: c.cream, textDecoration: "none", padding: "18px 48px", background: c.textDark, transition: "all 0.4s" }}
+                onMouseEnter={e => { e.target.style.background = c.gold; e.target.style.color = c.textDark; }}
+                onMouseLeave={e => { e.target.style.background = c.textDark; e.target.style.color = c.cream; }}>Book consultation</a>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div style={{ display: "flex", marginBottom: "36px" }}>
+                {locs.map((l, i) => (
+                  <button key={i} onClick={() => setActive(i)} style={{ flex: 1, padding: "14px 0", background: "transparent", border: "none", borderBottom: `2px solid ${active === i ? c.gold : "rgba(26,23,20,0.1)"}`, fontFamily: "'DM Sans', sans-serif", fontSize: "12px", fontWeight: active === i ? 500 : 300, letterSpacing: "2px", textTransform: "uppercase", color: active === i ? c.textDark : c.textMuted, cursor: "pointer", transition: "all 0.4s" }}>{l.name}</button>
+                ))}
+              </div>
+              <div className="grid-responsive" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
+                <div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 400, letterSpacing: "2.5px", textTransform: "uppercase", color: c.goldMuted, marginBottom: "10px" }}>Address</div>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 1.8, color: c.textDark, whiteSpace: "pre-line", margin: 0 }}>{loc.address}</p>
+                </div>
+                <div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 400, letterSpacing: "2.5px", textTransform: "uppercase", color: c.goldMuted, marginBottom: "10px" }}>Telephone</div>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 300, color: c.textDark, margin: "0 0 28px" }}>{loc.phone}</p>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "9px", fontWeight: 400, letterSpacing: "2.5px", textTransform: "uppercase", color: c.goldMuted, marginBottom: "10px" }}>Hours</div>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 1.8, color: c.textDark, whiteSpace: "pre-line", margin: 0 }}>{loc.hours}</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer style={{ background: c.bg, padding: "48px", borderTop: `1px solid ${c.dividerLight}` }}>
+          <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <div style={{ width: "20px", height: "1px", background: c.goldMuted }} />
+              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "14px", fontWeight: 400, letterSpacing: "2px", color: "rgba(247,243,237,0.25)", textTransform: "uppercase" }}>Infinity Skin</span>
+            </div>
+            <div style={{ display: "flex", gap: "28px" }}>
+              {["Instagram", "Facebook", "Email"].map(s => (
+                <a key={s} href="#" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 300, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(247,243,237,0.2)", textDecoration: "none" }}>{s}</a>
+              ))}
+            </div>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", fontWeight: 300, color: "rgba(247,243,237,0.15)" }}>© 2026 Infinity Skin Clinic</span>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      const [scrolled, setScrolled] = useState(false);
+      useEffect(() => {
+        const h = () => setScrolled(window.scrollY > 60);
+        window.addEventListener("scroll", h);
+        return () => window.removeEventListener("scroll", h);
+      }, []);
+      return (
+        <div>
+          <Nav scrolled={scrolled} />
+          <Hero />
+          <Marquee />
+          <About />
+          <Treatments />
+          <EditorialBreak />
+          <Team />
+          <Results />
+          <Journal />
+          <Locations />
+          <Footer />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
